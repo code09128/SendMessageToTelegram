@@ -1,0 +1,36 @@
+package com.teledemo.telegramdemo.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import com.teledemo.telegramdemo.service.TelService;
+import org.springframework.beans.factory.annotation.Value;
+
+@RestController
+public class TelController {
+
+    private final TelService telservice
+    private static final String CHAT_ID = '-1003253512404'
+
+    // 新增三個變數來接收配置值
+    @Value("${telegram.api.url}")
+    private String apiUrl
+
+    @Value("${telegram.bot.token}")
+    private String botToken
+
+    // Controller 構造函數只依賴 Service
+    public TelController(TelService telservice) {
+        this.telservice = telservice
+    }
+
+    @GetMapping('/sendMessage')
+    public String sendMessage() {
+        String message = 'ddd12345611111 (Sent via TelController)'
+
+        // 🚨 傳遞配置值給 Service 方法
+        telservice.sendMessage(CHAT_ID, message, apiUrl, botToken)
+
+        return 'Telegram message request sent successfully!'
+    }
+
+}

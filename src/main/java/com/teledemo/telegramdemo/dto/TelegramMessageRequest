@@ -1,0 +1,7 @@
+package com.teledemo.telegramdemo.dto;
+
+// 使用 'record' (Java 17+) 更簡潔
+public record TelegramMessageRequest(
+    String chat_id,
+    String text
+) {}

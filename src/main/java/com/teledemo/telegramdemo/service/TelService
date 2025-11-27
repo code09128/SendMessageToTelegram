@@ -1,0 +1,35 @@
+package com.teledemo.telegramdemo.service;
+
+import com.teledemo.telegramdemo.dto.TelegramMessageRequest;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class TelService {
+    private final RestTemplate restTemplate; 
+
+    // 構造函數只接受 RestTemplate
+    public TelService(RestTemplate restTemplate) { 
+        this.restTemplate = restTemplate;
+    }
+
+    // 🚨 方法簽名新增 apiUrl 和 botToken 參數
+    public void sendMessage(String chatId, String text, String apiUrl, String botToken) {
+        // 使用傳入的參數
+        String url = apiUrl + botToken + "/sendMessage"; 
+
+        // 建立請求體
+        TelegramMessageRequest request = new TelegramMessageRequest(chatId, text);
+
+        try {
+            // 發送 POST 請求
+            String response = restTemplate.postForObject(url, request, String.class);
+            System.out.println("Message sent successfully: " + response); 
+        } catch (Exception e) {
+            // 在發生錯誤時，請務必將完整的堆疊追蹤印出，而不只是訊息
+            System.err.println("Error sending message. Details:");
+            e.printStackTrace(); 
+        }
+    }
+}
